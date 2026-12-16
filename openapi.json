@@ -1,0 +1,62 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DevIntel CyberSec, Clinical Trials, FDA Recalls & RegTech API",
+    "version": "1.0.0",
+    "description": "Enterprise intelligence API uniting CISA Known Exploited Vulnerabilities (KEV), NIH ClinicalTrials.gov recruiting studies, US Federal Register regulations, openFDA recall enforcements, and CoinGecko live crypto markets."
+  },
+  "paths": {
+    "/v1/cisa-kev": {
+      "get": {
+        "summary": "Query CISA Known Exploited Vulnerabilities (1,800+ CVEs)",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "ransomware", "in": "query", "schema": { "type": "boolean" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 20 } }
+        ],
+        "responses": { "200": { "description": "CISA KEV records" } }
+      }
+    },
+    "/v1/clinical-trials": {
+      "get": {
+        "summary": "Search Recruiting NIH ClinicalTrials.gov Studies & Contacts",
+        "parameters": [
+          { "name": "condition", "in": "query", "schema": { "type": "string", "default": "oncology" } },
+          { "name": "status", "in": "query", "schema": { "type": "string", "default": "RECRUITING" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 15 } }
+        ],
+        "responses": { "200": { "description": "Clinical trial records" } }
+      }
+    },
+    "/v1/federal-register": {
+      "get": {
+        "summary": "Search Official US Federal Register Rules & Executive Orders",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "type", "in": "query", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 15 } }
+        ],
+        "responses": { "200": { "description": "Federal Register documents" } }
+      }
+    },
+    "/v1/fda-recalls": {
+      "get": {
+        "summary": "Monitor Live openFDA Drug, Food & Medical Device Recalls",
+        "parameters": [
+          { "name": "category", "in": "query", "schema": { "type": "string", "default": "drug" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 15 } }
+        ],
+        "responses": { "200": { "description": "FDA recall reports" } }
+      }
+    },
+    "/v1/crypto-markets": {
+      "get": {
+        "summary": "Get Live CoinGecko Market Cap Leaders & Trending Coins",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 15 } }
+        ],
+        "responses": { "200": { "description": "Crypto markets and trending tokens" } }
+      }
+    }
+  }
+}
