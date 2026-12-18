@@ -1,0 +1,10 @@
+{
+  "name": "rapidapi-enterprise-risk-gateway",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency Edge Gateway for RapidAPI Hub & Zyla API Hub wrapping CISA KEV, NIH ClinicalTrials.gov, Federal Register, openFDA recalls, and CoinGecko markets.",
+  "scripts": {
+    "test": "node src/test-gateway.mjs"
+  },
+  "engines": { "node": ">=20.0.0" }
+}
